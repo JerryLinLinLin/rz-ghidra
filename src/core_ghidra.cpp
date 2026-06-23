@@ -9,6 +9,7 @@
 #include "ArchMap.h"
 #include "PrettyXmlEncode.h"
 #include "PcodeFixupPreprocessor.h"
+#include "SleighHome.h"
 #include "rz_ghidra.h"
 #include "rz_ghidra_internal.h"
 
@@ -511,6 +512,13 @@ static void SetInitialSleighHome(RzConfig *cfg)
 	if(sleighhomepath && *sleighhomepath)
 	{
 		cfg_var_sleighhome.Set(cfg, sleighhomepath);
+		return;
+	}
+
+	std::string runtime_sleighhome = RzGhidraRuntimeSleighHome();
+	if(!runtime_sleighhome.empty())
+	{
+		cfg_var_sleighhome.Set(cfg, runtime_sleighhome.c_str());
 		return;
 	}
 

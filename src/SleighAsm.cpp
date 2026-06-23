@@ -4,6 +4,7 @@
 
 #include "SleighAsm.h"
 #include "ArchMap.h"
+#include "SleighHome.h"
 
 using namespace ghidra;
 
@@ -462,6 +463,14 @@ std::string SleighAsm::getSleighHome(RzConfig *cfg)
 		if(cfg)
 			rz_config_set(cfg, varname, path);
 		return path;
+	}
+
+	std::string runtime_sleighhome = RzGhidraRuntimeSleighHome();
+	if(!runtime_sleighhome.empty())
+	{
+		if(cfg)
+			rz_config_set(cfg, varname, runtime_sleighhome.c_str());
+		return runtime_sleighhome;
 	}
 
 #ifdef RZ_GHIDRA_SLEIGHHOME_DEFAULT
